@@ -3,6 +3,10 @@
 //
 //   node build.mjs            -> build/firefox, build/chromium, dist/*.zip
 //   node build.mjs --no-zip   -> only the unpacked folders (for testing)
+//   node build.mjs --version 0.2.0
+//                             -> same, with another version number (e.g. an
+//                                unlisted build for addons.mozilla.org, where
+//                                every version number can be used only once)
 //
 // Both builds share all files; only the manifest differs: Firefox needs an
 // add-on id and its data collection declaration, Chromium a minimum version.
@@ -15,6 +19,11 @@ const root = path.dirname(new URL(import.meta.url).pathname);
 const src = path.join(root, "extension");
 const base = JSON.parse(fs.readFileSync(path.join(src, "manifest.base.json"), "utf8"));
 const zip = !process.argv.includes("--no-zip");
+const vi = process.argv.indexOf("--version");
+if (vi > 0) {
+  if (!/^\d+(\.\d+){1,3}$/.test(process.argv[vi + 1] || "")) throw new Error("--version needs a number like 0.2.0");
+  base.version = process.argv[vi + 1];
+}
 const NAME = "synology-forum-dark-mode";
 
 const targets = {
