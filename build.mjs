@@ -1,0 +1,55 @@
+#!/usr/bin/env node
+// Builds the extension for Firefox and Chromium.
+//
+//   node build.mjs            -> build/firefox, build/chromium, dist/*.zip
+//   node build.mjs --no-zip   -> only the unpacked folders (for testing)
+//
+// Both builds share all files; only the manifest differs: Firefox needs an
+// add-on id and its data collection declaration, Chromium a minimum version.
+
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+
+const root = path.dirname(new URL(import.meta.url).pathname);
+const src = path.join(root, "extension");
+const base = JSON.parse(fs.readFileSync(path.join(src, "manifest.base.json"), "utf8"));
+const zip = !process.argv.includes("--no-zip");
+const NAME = "synology-forum-dark-mode";
+
+const targets = {
+  firefox(m) {
+    m.browser_specific_settings = {
+      gecko: {
+        id: "synology-forum-dark-mode@soulinfernode",
+        strict_min_version: "128.0",
+        // Required by addons.mozilla.org: the extension collects no data.
+        data_collection_permissions: { required: ["none"] }
+      },
+      gecko_android: { strict_min_version: "128.0" }
+    };
+    return m;
+  },
+  chromium(m) {
+    m.minimum_chrome_version = "111";
+    return m;
+  }
+};
+
+fs.rmSync(path.join(root, "build"), { recursive: true, force: true });
+fs.mkdirSync(path.join(root, "dist"), { recursive: true });
+
+for (const [name, adapt] of Object.entries(targets)) {
+  const out = path.join(root, "build", name);
+  fs.cpSync(src, out, { recursive: true, filter: f => path.basename(f) !== "manifest.base.json" });
+  const manifest = adapt(structuredClone(base));
+  fs.writeFileSync(path.join(out, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+  if (zip) {
+    const file = path.join(root, "dist", `${NAME}-${base.version}-${name}.zip`);
+    fs.rmSync(file, { force: true });
+    execFileSync("zip", ["-qr", "-X", file, "."], { cwd: out });
+    console.log("built", path.relative(root, file));
+  } else {
+    console.log("built", path.relative(root, out));
+  }
+}

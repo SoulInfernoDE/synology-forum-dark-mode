@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon.svg" width="32" height="32" alt="">
+    <div>
+      <h1 data-i18n="extShortName"></h1>
+      <p class="sub" data-i18n="popupSubtitle"></p>
+    </div>
+  </header>
+
+  <fieldset>
+    <legend data-i18n="modeLabel"></legend>
+    <label><input type="radio" name="mode" value="auto"> <span data-i18n="modeAuto"></span></label>
+    <p class="hint" data-i18n="modeAutoHint"></p>
+    <label><input type="radio" name="mode" value="dark"> <span data-i18n="modeDark"></span></label>
+    <label><input type="radio" name="mode" value="light"> <span data-i18n="modeLight"></span></label>
+    <p class="hint" data-i18n="modeLightHint"></p>
+  </fieldset>
+
+  <section id="status">
+    <p id="status-text"></p>
+    <div class="actions">
+      <button id="rebuild" hidden data-i18n="rebuild"></button>
+    </div>
+  </section>
+
+  <footer data-i18n="disclaimer"></footer>
+  <script src="popup.js"></script>
+</body>
+</html>

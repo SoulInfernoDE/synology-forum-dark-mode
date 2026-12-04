@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3442"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+    <mask id="moon">
+      <rect width="128" height="128" fill="#fff"/>
+      <circle cx="73" cy="46" r="17" fill="#000"/>
+    </mask>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <!-- speech bubble of a forum post -->
+  <path d="M30 30h68a10 10 0 0 1 10 10v40a10 10 0 0 1-10 10H60l-18 16v-16H30a10 10 0 0 1-10-10V40a10 10 0 0 1 10-10z" fill="#3b82d6"/>
+  <!-- text lines -->
+  <rect x="32" y="68" width="46" height="6" rx="3" fill="#cfe2f8"/>
+  <rect x="32" y="78" width="30" height="6" rx="3" fill="#cfe2f8" opacity=".7"/>
+  <!-- crescent moon -->
+  <circle cx="62" cy="52" r="15" fill="#f4d35e" mask="url(#moon)"/>
+</svg>

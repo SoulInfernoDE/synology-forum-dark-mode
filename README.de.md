@@ -1,0 +1,178 @@
+<h1 align="center">Dunkelmodus für synology-forum.de</h1>
+
+<p align="center"><img src="extension/icons/icon.svg" width="128" alt="Logo: eine Sprechblase mit Mondsichel"></p>
+
+[English version](README.md)
+
+Ein **inoffizielles** dunkles Design für das deutsche Community-Forum
+[synology-forum.de](https://www.synology-forum.de), als Browser-Erweiterung
+für Firefox (Desktop und Android) und Chromium-basierte Browser (Chrome,
+Edge, Brave, Vivaldi …).
+
+- **Wie das System** (Voreinstellung), **An** oder **Aus**, umschaltbar über
+  den Button in der Symbolleiste. Die Wahl gilt sofort für alle offenen
+  Forum-Tabs.
+- Das dunkle Design wird **aus den Stylesheets des Forums erzeugt**, nicht
+  von Hand geschrieben, und folgt Änderungen am Forum-Stil daher von selbst.
+- Deckt das Forum ab (Beiträge, Zitate, Code-Blöcke, Spoiler, Editor, Menüs,
+  Hinweise, Mitgliederseiten, Suche, Anmeldung und Registrierung), außerdem
+  den Blog, der als Startseite dient, und das Wiki.
+- In Beiträge eingetippte Farben (BBCode `[COLOR]`, Hervorhebungen) werden
+  angepasst, damit dunkle Schrift lesbar bleibt; Bilder werden nie
+  invertiert.
+- Mit „Aus“ sieht das Forum genau wie das Original aus.
+
+| Original | Dunkel |
+| --- | --- |
+| ![Forenliste von synology-forum.de im ursprünglichen hellen Aussehen](docs/screenshots/forum-light.png) | ![Dieselbe Seite mit dem dunklen Design](docs/screenshots/forum-dark.png) |
+| ![Ein Thema mit Beiträgen im ursprünglichen Aussehen](docs/screenshots/thread-light.png) | ![Dasselbe Thema mit dem dunklen Design](docs/screenshots/thread-dark.png) |
+
+![Menü der Symbolleiste mit Wie das System, An und Aus](docs/screenshots/popup-de.png)
+
+Die Erweiterung folgt der Sprache des Browsers (Deutsch und Englisch). Das
+Logo des Forums und die Werbebanner sind in den Screenshots unscharf
+gemacht.
+
+> Diese Erweiterung stammt nicht von synology-forum.de oder Synology Inc.,
+> wird von ihnen nicht unterstützt und ist nicht mit ihnen verbunden.
+> Synology ist eine Marke der Synology Inc.
+
+## Funktionsweise
+
+Das Forum läuft auf XenForo mit einem Stil eines Drittanbieters, dessen
+Farben als feste Werte in die Stylesheets einkompiliert sind; es gibt keine
+Farbvariablen zum Umschalten. Ein von Hand geschriebenes Design müsste
+Tausende Selektoren überschreiben und bräche mit dem nächsten Stil-Update.
+Die Erweiterung nutzt deshalb den Ansatz von
+[Dark Mode for DSM](https://github.com/SoulInfernoDE/synology-dsm-dark-mode)
+und [DarkFritz](https://github.com/SoulInfernoDE/darkfritz):
+
+1. **Stil des Forums lesen:** Die Stylesheets, die die Seite bereits geladen
+   hat, werden im Browser gelesen (CSSOM). Die Erweiterung stellt **keine
+   eigenen Netzwerkanfragen**.
+2. **Schatten-Kaskade:** Für jede Regel, die eine farbbezogene Eigenschaft
+   setzt, entsteht eine Kopie mit demselben Selektor, einer dunklen Farbe und
+   einer zusätzlichen ID-Spezifität (`:not(#forumdark)`). Alle Kopien bekommen
+   denselben Zuschlag, schlagen also die Originale und behalten untereinander
+   die ursprüngliche Kaskade.
+3. **Palette nach Rolle:** Farben werden in OKLCH je nach Rolle umgerechnet
+   (Fläche, Text, Rahmen, Schatten). Weiße Karten werden `#202326`, der
+   gebrochen weiße Seitenhintergrund liegt dunkler darunter, Text wird hell,
+   Akzentfarben (das Blau und Limettengrün des Forums) behalten ihren Farbton
+   und werden gedämpft. Kleine eingebettete SVG-Bilder in den Stylesheets
+   werden mit umgefärbt.
+4. **Farben der Nutzer:** Inline-Farben in Beiträgen, Signaturen, dem Editor
+   und dem Wiki bekommen dunkle Gegenstücke über exakte Attribut-Selektoren.
+   Die Seite und der gerade geschriebene Text bleiben unverändert.
+5. **Bilder:** Bilder werden nie invertiert. Bilder in Beiträgen bekommen
+   einen weißen Hintergrund, damit transparente Diagramme sichtbar bleiben;
+   Werbebanner werden etwas abgedunkelt und unter dem Mauszeiger in voller
+   Helligkeit gezeigt.
+6. **Cache:** Das Ergebnis wird pro Stylesheet im Browser zwischengespeichert.
+   Ändert das Forum ein Stylesheet, wird nur dieses neu erzeugt. Alle dunklen
+   Regeln stehen in einem Block `@media (prefers-color-scheme: dark)`, so
+   folgt „Wie das System“ dem Betriebssystem ohne Neuladen; „An“ und „Aus“
+   schreiben diese Bedingung um.
+
+## Berechtigungen und Datenschutz
+
+- Zugriff nur auf `https://www.synology-forum.de` und
+  `https://synology-forum.de`; die einzige weitere Berechtigung ist
+  `storage`.
+- Keine Netzwerkanfragen, keine Datensammlung, keine Statistik. Die
+  Erweiterung liest keine Formularfelder, Passwörter, privaten Nachrichten
+  oder Sitzungsdaten.
+- Die Einstellung und das erzeugte Design werden lokal im Browser
+  gespeichert.
+
+## Installation
+
+- **Firefox (ab 128, auch Firefox für Android):**
+  `synology-forum-dark-mode-<version>-firefox.zip` aus den Releases laden.
+  Für eine dauerhafte Installation braucht Firefox ein signiertes Add-on;
+  bis die Erweiterung veröffentlicht ist, als temporäres Add-on laden:
+  `about:debugging` → „Dieser Firefox“ → „Temporäres Add-on laden…“ → die
+  zip-Datei wählen (wird beim Schließen von Firefox entfernt).
+- **Chromium-basierte Browser (ab 111):**
+  `synology-forum-dark-mode-<version>-chromium.zip` laden und entpacken. Die
+  Erweiterungsseite öffnen, den Entwicklermodus einschalten, „Entpackte
+  Erweiterung laden“ und den entpackten Ordner wählen. Für ein Update ein
+  neues Release über den alten Ordner entpacken und auf der
+  Erweiterungsseite „Neu laden“ drücken.
+
+### Selbst bauen
+
+```bash
+node build.mjs
+```
+
+Das schreibt `dist/synology-forum-dark-mode-<version>-firefox.zip` und
+`dist/synology-forum-dark-mode-<version>-chromium.zip` sowie die entpackten
+Ordner in `build/`.
+
+## Getestet
+
+Ohne Anmeldung geprüft mit Firefox 161 (headless, 1280 × 900) auf diesen
+Seitentypen (Chromium 156, headless: Forenliste, Forum, beide Themen, Suche,
+Mitgliedsprofil, Anmeldung, Registrierung, Blog, Wiki und das Popup): Forenliste, Forum, Thema mit Zitaten,
+Code-Blöcken, Spoilern, Anhängen und farbigem Text, ein zweites Thema, neue
+Beiträge, neueste Aktivitäten, Suchformular und Suchergebnisse, Mitglieder,
+Mitgliederliste, Mitgliedsprofil, aktuelle Besucher, Anmeldung,
+Registrierung, Ressourcen (Add-ons), eine eigene Seite
+(Kompatibilitätsliste), Hilfeseite, Fehlerseite (Thema nicht gefunden), Blog
+und Wiki.
+
+- dunkel: außer Bildern keine großen hellen Flächen mehr, und keine Seite hat
+  mehr kontrastarmen Text als das ursprüngliche helle Forum;
+- aus: die berechneten Farben jedes Elements sind identisch mit dem Forum
+  ohne Erweiterung.
+
+Was nicht geprüft wurde, steht unter [Einschränkungen](#einschränkungen).
+
+## Einschränkungen
+
+- **Seiten nach der Anmeldung** (private Unterhaltungen, Benachrichtigungen,
+  Kontoeinstellungen, der volle Editor, Reaktionen) konnten nicht geprüft
+  werden, da die Tests ohne Konto laufen. Sie nutzen dieselben Stylesheets
+  und werden vom Generator erfasst, wurden aber nicht angesehen.
+- Der **Einwilligungsdialog** der Consent-Verwaltung des Forums ist eine
+  eigene Seite in einem Frame und bleibt hell.
+- Werbung und eingebettete Medien anderer Seiten (YouTube, Werbenetzwerke)
+  behalten ihre Farben; abgedunkelt werden sie nur, wenn sie in den
+  Bannerflächen des Forums stehen.
+- Beim allerersten Besuch und nachdem das Forum seinen Stil geändert hat,
+  kann eine Seite kurz hell erscheinen, während das dunkle Design erzeugt
+  wird.
+
+## Entwicklung
+
+```
+extension/manifest.base.json  Manifest ohne die browserspezifischen Teile
+extension/lib/palette.js      OKLCH-Palette nach Rolle
+extension/lib/generator.js    Stylesheet-Parser und Schatten-Kaskade
+extension/lib/extras.js       handgeschriebene Ergänzungen (Bilder, Nutzerfarben)
+extension/content/content.js  Stile lesen, Cache, Anwenden, Modi
+extension/popup/              Menü der Symbolleiste
+extension/_locales/           Texte (en ist Basis und Rückfall, de)
+build.mjs                     Builds für Firefox und Chromium
+tests/                        Unit-Tests (node --test)
+tools/check.mjs               Prüfung am echten Forum (headless Firefox)
+tools/chromium-check.mjs      dieselbe Prüfung mit Chromium auf einem Testrechner (SSH)
+tools/screenshots.mjs         Screenshots für die README
+tools/icons.mjs               PNG-Icons aus icon.svg
+```
+
+```bash
+node --test
+node tools/check.mjs --shots
+node tools/chromium-check.mjs --host <ssh-host-with-chromium>
+```
+
+Die Werkzeuge sehen sich nur öffentliche Seiten ohne Konto an. Das Forum
+zeigt neuen Besuchern eine Einwilligungssperre; der Testbrowser blendet sie
+pro Seitenaufruf aus, ohne etwas zu akzeptieren oder abzulehnen. Rohdaten
+landen in `dev/`, das nicht zum Repository gehört.
+
+## Lizenz
+
+GPL-3.0, siehe [LICENSE](LICENSE).

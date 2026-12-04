@@ -1,0 +1,165 @@
+<h1 align="center">Dark Mode for synology-forum.de</h1>
+
+<p align="center"><img src="extension/icons/icon.svg" width="128" alt="Logo: a speech bubble with a crescent moon"></p>
+
+[Deutsche Fassung](README.de.md)
+
+An **unofficial** dark theme for the German community forum
+[synology-forum.de](https://www.synology-forum.de), as a browser extension
+for Firefox (desktop and Android) and Chromium based browsers (Chrome, Edge,
+Brave, Vivaldi …).
+
+- **Follow system** (default), **On** or **Off**, switched from the toolbar
+  button. The choice applies at once to every open forum tab.
+- The dark theme is **generated from the forum's own stylesheets**, not
+  written by hand, so it follows changes of the forum's style on its own.
+- Covers the forum (posts, quotes, code blocks, spoilers, editor, menus,
+  notices, member pages, search, login and registration), the blog that
+  serves as start page and the wiki.
+- Colors typed into posts (BBCode `[COLOR]`, highlights) are adjusted so
+  dark text stays readable; pictures are never inverted.
+- With "Off" the forum looks exactly like the original.
+
+| Original | Dark |
+| --- | --- |
+| ![Forum list of synology-forum.de in the original light look](docs/screenshots/forum-light.png) | ![The same page with the dark theme](docs/screenshots/forum-dark.png) |
+| ![A thread with quotes and code in the original look](docs/screenshots/thread-light.png) | ![The same thread with the dark theme](docs/screenshots/thread-dark.png) |
+
+![Toolbar menu with Follow system, On and Off](docs/screenshots/popup-en.png)
+
+The forum is German, so the screenshots are too; the extension itself
+follows the language of the browser (English and German). The forum's logo
+and the advertising banners are blurred in the screenshots.
+
+> This extension is not made by, endorsed by or affiliated with
+> synology-forum.de or Synology Inc. Synology is a trademark of Synology Inc.
+
+## How it works
+
+The forum runs on XenForo with a third-party style whose colors are compiled
+into the stylesheets as plain values; there are no color variables to switch.
+A hand-written theme would have to override thousands of selectors and break
+with the next style update. The extension therefore uses the approach of
+[Dark Mode for DSM](https://github.com/SoulInfernoDE/synology-dsm-dark-mode)
+and [DarkFritz](https://github.com/SoulInfernoDE/darkfritz):
+
+1. **Reading the forum's style:** the stylesheets the page has already
+   loaded are read in the browser (CSSOM). The extension makes **no network
+   requests** of its own.
+2. **Shadow cascade:** for every rule that sets a color related property, a
+   copy with the same selector, a dark color and one extra ID of specificity
+   (`:not(#forumdark)`) is written. All copies get the same boost, so they
+   beat the originals while keeping the original cascade among themselves.
+3. **Palette by role:** colors are converted in OKLCH depending on their
+   role (surface, text, border, shadow). White cards become `#202326`, the
+   off-white page background sinks below them, text becomes light, accent
+   colors (the forum's blue and lime) keep their hue and are toned down.
+   Small inline SVG images in the stylesheets are recolored too.
+4. **User colors:** inline colors in posts, signatures, the editor and the
+   wiki get dark variants through exact attribute selectors. The page and
+   the text being written stay untouched.
+5. **Pictures:** images are never inverted. Pictures in posts get a white
+   backdrop, so transparent diagrams stay visible; advertising banners are
+   dimmed a little and shown at full brightness under the pointer.
+6. **Cache:** the result is cached per stylesheet in the browser. When the
+   forum changes a stylesheet, only that one is generated again. All dark
+   rules sit in one `@media (prefers-color-scheme: dark)` block, so "Follow
+   system" switches with the operating system without a reload; "On" and
+   "Off" rewrite that condition.
+
+## Permissions and privacy
+
+- Access only to `https://www.synology-forum.de` and
+  `https://synology-forum.de`; the only other permission is `storage`.
+- No network requests, no data collection, no analytics. The extension does
+  not read form fields, passwords, private messages or session data.
+- The setting and the generated theme are stored locally in the browser.
+
+## Installation
+
+- **Firefox (128 or later, also Firefox for Android):** download
+  `synology-forum-dark-mode-<version>-firefox.zip` from the releases. For a
+  permanent installation Firefox needs a signed add-on; until the extension
+  is published, load it as a temporary add-on: `about:debugging` → "This
+  Firefox" → "Load Temporary Add-on…" → pick the zip (removed when Firefox
+  closes).
+- **Chromium based browsers (111 or later):** download
+  `synology-forum-dark-mode-<version>-chromium.zip` and unpack it. Open the
+  extensions page, turn on developer mode, "Load unpacked" and pick the
+  unpacked folder. To update, unpack a new release over the old folder and
+  press "Reload" on the extensions page.
+
+### Building it yourself
+
+```bash
+node build.mjs
+```
+
+This writes `dist/synology-forum-dark-mode-<version>-firefox.zip` and
+`dist/synology-forum-dark-mode-<version>-chromium.zip`, and the unpacked
+folders in `build/`.
+
+## Tested
+
+Checked logged out with Firefox 161 (headless, 1280 × 900) on these page
+types (Chromium 156, headless: forum list, forum, both threads, search,
+member profile, login, registration, blog, wiki and the popup):
+forum list, forum, thread with quotes, code blocks, spoilers, attachments and
+colored text, a second thread, new posts, latest activity, search form and
+results, members, member list, member profile, current visitors, login,
+registration, resources (add-ons), a custom page (compatibility list), help
+page, error page (thread not found), blog and wiki.
+
+- dark: no large light areas left apart from pictures, and no page has more
+  text with low contrast than the original light forum;
+- off: the computed colors of every element are identical to the forum
+  without the extension.
+
+See [Limitations](#limitations) for what has not been checked.
+
+## Limitations
+
+- **Logged-in pages** (private conversations, alerts, account settings, the
+  full editor, reactions) could not be checked, since the tests run without
+  an account. They use the same stylesheets and are covered by the
+  generator, but have not been looked at.
+- The **consent dialog** of the forum's consent manager is a separate page
+  in a frame and keeps its light look.
+- Advertising and embedded media from other sites (YouTube, ad networks)
+  keep their own colors; they are only dimmed when they are part of the
+  forum's banner units.
+- On the very first visit, and after the forum changed its style, a page
+  can show the light look for a moment while the dark theme is generated.
+
+## Development
+
+```
+extension/manifest.base.json  manifest without the browser specific parts
+extension/lib/palette.js      OKLCH palette by role
+extension/lib/generator.js    stylesheet parser and shadow cascade
+extension/lib/extras.js       hand-written additions (pictures, user colors)
+extension/content/content.js  reading the styles, cache, applying, modes
+extension/popup/              toolbar menu
+extension/_locales/           texts (en is the base and fallback, de)
+build.mjs                     Firefox and Chromium builds
+tests/                        unit tests (node --test)
+tools/check.mjs               checks against the live forum (headless Firefox)
+tools/chromium-check.mjs      the same with Chromium on a test machine (SSH)
+tools/screenshots.mjs         README screenshots
+tools/icons.mjs               PNG icons from icon.svg
+```
+
+```bash
+node --test
+node tools/check.mjs --shots
+node tools/chromium-check.mjs --host <ssh-host-with-chromium>
+```
+
+The tools only view public pages without an account. The forum shows a
+consent wall to new visitors; the test browser hides it for each page view
+without accepting or refusing anything. Raw output goes to `dev/`, which is
+not part of the repository.
+
+## License
+
+GPL-3.0, see [LICENSE](LICENSE).

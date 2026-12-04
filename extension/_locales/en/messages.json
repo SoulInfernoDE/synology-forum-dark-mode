@@ -1,0 +1,61 @@
+{
+  "extName": {
+    "message": "Dark Mode for synology-forum.de",
+    "description": "Name of the extension"
+  },
+  "extShortName": {
+    "message": "Forum Dark Mode",
+    "description": "Short name of the extension"
+  },
+  "extDescription": {
+    "message": "Unofficial dark theme for the community forum synology-forum.de, generated from the forum's own style. Follows the system or stays on or off.",
+    "description": "Store and add-on manager description"
+  },
+  "popupSubtitle": {
+    "message": "Unofficial dark theme for synology-forum.de"
+  },
+  "modeLabel": {
+    "message": "Dark theme"
+  },
+  "modeAuto": {
+    "message": "Follow system"
+  },
+  "modeAutoHint": {
+    "message": "Dark when your system uses dark mode"
+  },
+  "modeDark": {
+    "message": "On"
+  },
+  "modeLight": {
+    "message": "Off"
+  },
+  "modeLightHint": {
+    "message": "The forum keeps its original look"
+  },
+  "statusActive": {
+    "message": "Active on this page: $RULES$ dark rules from the forum's style.",
+    "placeholders": {
+      "rules": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusBuilding": {
+    "message": "Active on this page. The dark theme is being created …"
+  },
+  "statusNoForum": {
+    "message": "This page of synology-forum.de is not part of the forum and keeps its look."
+  },
+  "statusReload": {
+    "message": "Reload the page to use the dark theme here."
+  },
+  "statusUnavailable": {
+    "message": "Open synology-forum.de in this tab to see the status."
+  },
+  "rebuild": {
+    "message": "Create dark theme again"
+  },
+  "disclaimer": {
+    "message": "Unofficial. Not made by or affiliated with the forum or Synology. Collects no data."
+  }
+}

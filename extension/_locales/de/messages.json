@@ -1,0 +1,61 @@
+{
+  "extName": {
+    "message": "Dunkelmodus für synology-forum.de",
+    "description": "Name of the extension"
+  },
+  "extShortName": {
+    "message": "Forum-Dunkelmodus",
+    "description": "Short name of the extension"
+  },
+  "extDescription": {
+    "message": "Inoffizielles dunkles Design für das Community-Forum synology-forum.de, erzeugt aus dem forumeigenen Stil. Folgt dem System oder bleibt an oder aus.",
+    "description": "Store and add-on manager description"
+  },
+  "popupSubtitle": {
+    "message": "Inoffizielles dunkles Design für synology-forum.de"
+  },
+  "modeLabel": {
+    "message": "Dunkles Design"
+  },
+  "modeAuto": {
+    "message": "Wie das System"
+  },
+  "modeAutoHint": {
+    "message": "Dunkel, wenn dein System den Dunkelmodus nutzt"
+  },
+  "modeDark": {
+    "message": "An"
+  },
+  "modeLight": {
+    "message": "Aus"
+  },
+  "modeLightHint": {
+    "message": "Das Forum behält sein ursprüngliches Aussehen"
+  },
+  "statusActive": {
+    "message": "Aktiv auf dieser Seite: $RULES$ dunkle Regeln aus dem Stil des Forums.",
+    "placeholders": {
+      "rules": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusBuilding": {
+    "message": "Aktiv auf dieser Seite. Das dunkle Design wird erstellt …"
+  },
+  "statusNoForum": {
+    "message": "Diese Seite von synology-forum.de gehört nicht zum Forum und behält ihr Aussehen."
+  },
+  "statusReload": {
+    "message": "Lade die Seite neu, um das dunkle Design hier zu nutzen."
+  },
+  "statusUnavailable": {
+    "message": "Öffne synology-forum.de in diesem Tab, um den Status zu sehen."
+  },
+  "rebuild": {
+    "message": "Dunkles Design neu erstellen"
+  },
+  "disclaimer": {
+    "message": "Inoffiziell. Nicht vom Forum oder von Synology und nicht mit ihnen verbunden. Sammelt keine Daten."
+  }
+}

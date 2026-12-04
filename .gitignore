@@ -1,0 +1,6 @@
+build/
+dist/
+dev/
+node_modules/
+__pycache__/
+*.pyc
