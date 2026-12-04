@@ -2,7 +2,7 @@
 // Checks the Chromium build on a test machine over SSH (Chromium is not
 // installed where the extension is developed).
 //
-//   node tools/chromium-check.mjs [--host browser-test] [--pages home,thread]
+//   node tools/chromium-check.mjs --host SSH_HOST [--pages home,thread]
 //
 // Copies build/chromium to the machine, starts a headless Chromium there with
 // the extension loaded, tunnels its debugging port and, for each page, runs
@@ -22,7 +22,11 @@ const arg = (name, def) => {
   const i = process.argv.indexOf("--" + name);
   return i > 0 ? process.argv[i + 1] : def;
 };
-const HOST = arg("host", "browser-test");
+const HOST = arg("host", "");
+if (!HOST) {
+  console.error("usage: node tools/chromium-check.mjs --host SSH_HOST (a machine with chromium)");
+  process.exit(2);
+}
 const NAMES = arg("pages", "home,forum,thread,quote,search,member,login,register,blog,wiki").split(",");
 const OUT = path.join(root, "dev", "chromium");
 const AUDIT = fs.readFileSync(path.join(root, "tools", "audit.js"), "utf8");

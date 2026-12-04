@@ -77,16 +77,16 @@ and [DarkFritz](https://github.com/SoulInfernoDE/darkfritz):
 
 ## Installation
 
-- **Firefox (128 or later, also Firefox for Android):** download
-  `synology-forum-dark-mode-<version>-firefox.zip` from the releases. For a
-  permanent installation Firefox needs a signed add-on; until the extension
-  is published, load it as a temporary add-on: `about:debugging` → "This
-  Firefox" → "Load Temporary Add-on…" → pick the zip (removed when Firefox
-  closes).
+- **Firefox (128 or later, also Firefox for Android):** install it from
+  [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/synology-forum-dark-mode/).
+  Firefox keeps it up to date from there. (Newly listed add-ons appear there
+  once Mozilla has reviewed them.)
 - **Chromium based browsers (111 or later):** download
-  `synology-forum-dark-mode-<version>-chromium.zip` and unpack it. Open the
-  extensions page, turn on developer mode, "Load unpacked" and pick the
-  unpacked folder. To update, unpack a new release over the old folder and
+  `synology-forum-dark-mode-<version>-chromium.zip` from the
+  [releases](https://github.com/SoulInfernoDE/synology-forum-dark-mode/releases)
+  and unpack it. Open the extensions page, turn on developer mode, "Load
+  unpacked" and pick the unpacked folder. Outside the Chrome Web Store there
+  are no automatic updates: unpack a new release over the old folder and
   press "Reload" on the extensions page.
 
 ### Building it yourself
@@ -97,7 +97,14 @@ node build.mjs
 
 This writes `dist/synology-forum-dark-mode-<version>-firefox.zip` and
 `dist/synology-forum-dark-mode-<version>-chromium.zip`, and the unpacked
-folders in `build/`.
+folders in `build/`. For a test in Firefox open `about:debugging` → "This
+Firefox" → "Load Temporary Add-on…" and pick `build/firefox/manifest.json`
+(removed when Firefox closes).
+
+`tools/amo_sign.py --listed` submits a new version to addons.mozilla.org
+(listing texts in `docs/amo-listing.json`) and fetches the signed XPI once it
+is approved. The API credentials are stored once in the keyring with
+`python3 tools/amo_sign.py --store`.
 
 ## Tested
 
@@ -147,6 +154,7 @@ tools/check.mjs               checks against the live forum (headless Firefox)
 tools/chromium-check.mjs      the same with Chromium on a test machine (SSH)
 tools/screenshots.mjs         README screenshots
 tools/icons.mjs               PNG icons from icon.svg
+tools/amo_sign.py             submission to addons.mozilla.org
 ```
 
 ```bash

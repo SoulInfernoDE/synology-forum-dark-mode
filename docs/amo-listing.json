@@ -1,0 +1,36 @@
+{
+  "slug": "synology-forum-dark-mode",
+  "default_locale": "en-US",
+  "name": {
+    "en-US": "Dark Mode for synology-forum.de",
+    "de": "Dunkelmodus für synology-forum.de"
+  },
+  "summary": {
+    "en-US": "Unofficial dark theme for the community forum synology-forum.de, generated from the forum's own style. Follows your system, or stays on or off.",
+    "de": "Inoffizielles dunkles Design für das Community-Forum synology-forum.de, erzeugt aus dem Stil des Forums. Folgt dem System oder bleibt an oder aus."
+  },
+  "description": {
+    "en-US": "Dark Mode for synology-forum.de gives the German community forum synology-forum.de a real, readable dark theme.\n\n<b>Features</b>\n<ul><li>Follow system (default), On or Off, switched from the toolbar button; the choice applies at once to every open forum tab.</li><li>The dark theme is generated from the forum's own stylesheets, so it follows changes of the forum's style on its own.</li><li>Covers the forum (posts, quotes, code blocks, spoilers, editor, menus, notices, member pages, search, login and registration), the blog that serves as start page and the wiki.</li><li>Colors typed into posts are adjusted so dark text stays readable; pictures are never inverted, advertising banners are dimmed a little.</li><li>With Off the forum looks exactly like the original.</li></ul>\n<b>Privacy</b>\nThe extension reads the stylesheets the page has already loaded, in the browser. It makes no network requests, does not read form fields, passwords, private messages or session data, and collects no data. It only has access to synology-forum.de.\n\nUnofficial: not made by, endorsed by or affiliated with synology-forum.de or Synology Inc. Synology is a trademark of Synology Inc.",
+    "de": "Dunkelmodus für synology-forum.de gibt dem deutschen Community-Forum synology-forum.de ein echtes, gut lesbares dunkles Design.\n\n<b>Funktionen</b>\n<ul><li>Wie das System (Voreinstellung), An oder Aus, umschaltbar über die Schaltfläche in der Symbolleiste; die Wahl gilt sofort für alle offenen Forum-Tabs.</li><li>Das dunkle Design wird aus den Stylesheets des Forums erzeugt und folgt Änderungen am Forum-Stil daher von selbst.</li><li>Erfasst das Forum (Beiträge, Zitate, Code-Blöcke, Spoiler, Editor, Menüs, Hinweise, Mitgliederseiten, Suche, Anmeldung und Registrierung), den Blog, der als Startseite dient, und das Wiki.</li><li>In Beiträge eingetippte Farben werden angepasst, damit dunkle Schrift lesbar bleibt; Bilder werden nie invertiert, Werbebanner etwas abgedunkelt.</li><li>Mit Aus sieht das Forum genau wie das Original aus.</li></ul>\n<b>Datenschutz</b>\nDie Erweiterung liest die Stylesheets, die die Seite bereits geladen hat, im Browser. Sie stellt keine Netzwerkanfragen, liest keine Formularfelder, Kennwörter, privaten Nachrichten oder Sitzungsdaten und sammelt keine Daten. Sie hat nur Zugriff auf synology-forum.de.\n\nInoffiziell: stammt nicht von synology-forum.de oder Synology Inc., wird von ihnen nicht unterstützt und ist nicht mit ihnen verbunden. Synology ist eine Marke der Synology Inc."
+  },
+  "homepage": {
+    "en-US": "https://github.com/SoulInfernoDE/synology-forum-dark-mode",
+    "de": "https://github.com/SoulInfernoDE/synology-forum-dark-mode"
+  },
+  "support_url": {
+    "en-US": "https://github.com/SoulInfernoDE/synology-forum-dark-mode/issues",
+    "de": "https://github.com/SoulInfernoDE/synology-forum-dark-mode/issues"
+  },
+  "categories": [
+    "appearance"
+  ],
+  "tags": [
+    "dark mode"
+  ],
+  "license": "GPL-3.0-only",
+  "previews": [
+    "docs/screenshots/forum-dark.png",
+    "docs/screenshots/thread-dark.png",
+    "docs/screenshots/forum-light.png"
+  ]
+}

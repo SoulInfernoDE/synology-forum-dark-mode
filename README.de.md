@@ -87,17 +87,17 @@ und [DarkFritz](https://github.com/SoulInfernoDE/darkfritz):
 
 ## Installation
 
-- **Firefox (ab 128, auch Firefox für Android):**
-  `synology-forum-dark-mode-<version>-firefox.zip` aus den Releases laden.
-  Für eine dauerhafte Installation braucht Firefox ein signiertes Add-on;
-  bis die Erweiterung veröffentlicht ist, als temporäres Add-on laden:
-  `about:debugging` → „Dieser Firefox“ → „Temporäres Add-on laden…“ → die
-  zip-Datei wählen (wird beim Schließen von Firefox entfernt).
+- **Firefox (ab 128, auch Firefox für Android):** von
+  [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/synology-forum-dark-mode/)
+  installieren. Firefox hält die Erweiterung von dort aus aktuell. (Neu
+  eingereichte Add-ons erscheinen dort, sobald Mozilla sie geprüft hat.)
 - **Chromium-basierte Browser (ab 111):**
-  `synology-forum-dark-mode-<version>-chromium.zip` laden und entpacken. Die
-  Erweiterungsseite öffnen, den Entwicklermodus einschalten, „Entpackte
-  Erweiterung laden“ und den entpackten Ordner wählen. Für ein Update ein
-  neues Release über den alten Ordner entpacken und auf der
+  `synology-forum-dark-mode-<version>-chromium.zip` aus den
+  [Releases](https://github.com/SoulInfernoDE/synology-forum-dark-mode/releases)
+  laden und entpacken. Die Erweiterungsseite öffnen, den Entwicklermodus
+  einschalten, „Entpackte Erweiterung laden“ und den entpackten Ordner
+  wählen. Außerhalb des Chrome Web Store gibt es keine automatischen
+  Updates: ein neues Release über den alten Ordner entpacken und auf der
   Erweiterungsseite „Neu laden“ drücken.
 
 ### Selbst bauen
@@ -108,7 +108,14 @@ node build.mjs
 
 Das schreibt `dist/synology-forum-dark-mode-<version>-firefox.zip` und
 `dist/synology-forum-dark-mode-<version>-chromium.zip` sowie die entpackten
-Ordner in `build/`.
+Ordner in `build/`. Zum Testen in Firefox `about:debugging` → „Dieser
+Firefox“ → „Temporäres Add-on laden…“ öffnen und `build/firefox/manifest.json`
+wählen (wird beim Schließen von Firefox entfernt).
+
+`tools/amo_sign.py --listed` reicht eine neue Version bei addons.mozilla.org
+ein (Texte des Eintrags in `docs/amo-listing.json`) und holt die signierte
+XPI, sobald sie freigegeben ist. Die API-Zugangsdaten werden einmalig mit
+`python3 tools/amo_sign.py --store` im Schlüsselbund gespeichert.
 
 ## Getestet
 
@@ -160,6 +167,7 @@ tools/check.mjs               Prüfung am echten Forum (headless Firefox)
 tools/chromium-check.mjs      dieselbe Prüfung mit Chromium auf einem Testrechner (SSH)
 tools/screenshots.mjs         Screenshots für die README
 tools/icons.mjs               PNG-Icons aus icon.svg
+tools/amo_sign.py             Einreichung bei addons.mozilla.org
 ```
 
 ```bash
