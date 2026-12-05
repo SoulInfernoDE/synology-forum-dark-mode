@@ -89,6 +89,15 @@ and [DarkFritz](https://github.com/SoulInfernoDE/darkfritz):
   are no automatic updates: unpack a new release over the old folder and
   press "Reload" on the extensions page.
 
+- **Safari (macOS):** Safari only loads extensions that come inside a
+  macOS app. `tools/safari.sh <mac>` builds that app on a Mac with Xcode
+  (`dist/synology-forum-dark-mode-<version>-safari.zip`). Without an Apple
+  developer certificate it is signed ad hoc: copy "Forum Dark Mode.app" to
+  Applications, open it once, turn on Safari → Settings → Developer → "Allow
+  unsigned extensions" (Safari asks for this again after every restart) and
+  enable the extension under Settings → Extensions. A version for the App
+  Store needs a paid Apple developer account.
+
 ### Building it yourself
 
 ```bash
@@ -135,6 +144,10 @@ See [Limitations](#limitations) for what has not been checked.
 - Advertising and embedded media from other sites (YouTube, ad networks)
   keep their own colors; they are only dimmed when they are part of the
   forum's banner units.
+- Safari: the app builds with Xcode 26 on macOS 26, but the extension has
+  not been tried in Safari itself yet.
+- The forum blocks browsers driven by test automation (it shows a notice
+  instead of the page), so the checks in `tools/` may no longer reach it.
 - On the very first visit, and after the forum changed its style, a page
   can show the light look for a moment while the dark theme is generated.
 
@@ -155,6 +168,7 @@ tools/chromium-check.mjs      the same with Chromium on a test machine (SSH)
 tools/screenshots.mjs         README screenshots
 tools/icons.mjs               PNG icons from icon.svg
 tools/amo_sign.py             submission to addons.mozilla.org
+tools/safari.sh               Safari app built on a Mac over SSH (Xcode)
 ```
 
 ```bash

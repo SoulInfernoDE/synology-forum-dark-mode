@@ -8,8 +8,10 @@
 //                                unlisted build for addons.mozilla.org, where
 //                                every version number can be used only once)
 //
-// Both builds share all files; only the manifest differs: Firefox needs an
-// add-on id and its data collection declaration, Chromium a minimum version.
+// All builds share all files; only the manifest differs: Firefox needs an
+// add-on id and its data collection declaration, Chromium and Safari a
+// minimum version. The Safari folder is not zipped: tools/safari.sh turns it
+// into an Xcode project on a Mac.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -42,6 +44,12 @@ const targets = {
   chromium(m) {
     m.minimum_chrome_version = "111";
     return m;
+  },
+  // Input for Apple's safari-web-extension-converter (tools/safari.sh),
+  // which wraps it in the macOS app Safari needs for extensions.
+  safari(m) {
+    m.browser_specific_settings = { safari: { strict_min_version: "16.4" } };
+    return m;
   }
 };
 
@@ -53,7 +61,7 @@ for (const [name, adapt] of Object.entries(targets)) {
   fs.cpSync(src, out, { recursive: true, filter: f => path.basename(f) !== "manifest.base.json" });
   const manifest = adapt(structuredClone(base));
   fs.writeFileSync(path.join(out, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
-  if (zip) {
+  if (zip && name !== "safari") {
     const file = path.join(root, "dist", `${NAME}-${base.version}-${name}.zip`);
     fs.rmSync(file, { force: true });
     execFileSync("zip", ["-qr", "-X", file, "."], { cwd: out });

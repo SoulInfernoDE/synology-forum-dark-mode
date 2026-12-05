@@ -100,6 +100,16 @@ und [DarkFritz](https://github.com/SoulInfernoDE/darkfritz):
   Updates: ein neues Release über den alten Ordner entpacken und auf der
   Erweiterungsseite „Neu laden“ drücken.
 
+- **Safari (macOS):** Safari lädt Erweiterungen nur, wenn sie in einer
+  macOS-App stecken. `tools/safari.sh <mac>` baut diese App auf einem Mac mit
+  Xcode (`dist/synology-forum-dark-mode-<version>-safari.zip`). Ohne
+  Apple-Entwicklerzertifikat ist sie nur ad hoc signiert: „Forum Dark
+  Mode.app“ in den Programme-Ordner kopieren, einmal öffnen, in Safari →
+  Einstellungen → Entwickler „Nicht signierte Erweiterungen erlauben“
+  einschalten (fragt Safari nach jedem Neustart erneut) und die Erweiterung
+  unter Einstellungen → Erweiterungen aktivieren. Für den App Store braucht
+  es ein kostenpflichtiges Apple-Entwicklerkonto.
+
 ### Selbst bauen
 
 ```bash
@@ -147,6 +157,11 @@ Was nicht geprüft wurde, steht unter [Einschränkungen](#einschränkungen).
 - Werbung und eingebettete Medien anderer Seiten (YouTube, Werbenetzwerke)
   behalten ihre Farben; abgedunkelt werden sie nur, wenn sie in den
   Bannerflächen des Forums stehen.
+- Safari: Die App baut mit Xcode 26 unter macOS 26, die Erweiterung wurde
+  in Safari selbst aber noch nicht ausprobiert.
+- Das Forum sperrt Browser, die von Testautomatisierung gesteuert werden (es
+  zeigt dann einen Hinweis statt der Seite); die Prüfungen in `tools/`
+  erreichen es daher womöglich nicht mehr.
 - Beim allerersten Besuch und nachdem das Forum seinen Stil geändert hat,
   kann eine Seite kurz hell erscheinen, während das dunkle Design erzeugt
   wird.
@@ -168,6 +183,7 @@ tools/chromium-check.mjs      dieselbe Prüfung mit Chromium auf einem Testrechn
 tools/screenshots.mjs         Screenshots für die README
 tools/icons.mjs               PNG-Icons aus icon.svg
 tools/amo_sign.py             Einreichung bei addons.mozilla.org
+tools/safari.sh               Safari-App, gebaut auf einem Mac per SSH (Xcode)
 ```
 
 ```bash
