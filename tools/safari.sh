@@ -5,7 +5,8 @@
 #
 # Safari only loads web extensions that come inside a macOS app. This copies
 # build/safari to the Mac, wraps it with Apple's safari-web-extension-converter
-# in an Xcode project and builds the app without a developer certificate
+# in an Xcode project (with the app texts from safari/: locale catalog with
+# English and German) and builds the app without a developer certificate
 # (ad-hoc signature). The result is dist/<name>-<version>-safari.zip with
 # "Forum Dark Mode.app".
 #
@@ -22,8 +23,9 @@ version=$(node -p "require('$root/extension/manifest.base.json').version")
 remote=/tmp/forumdark-safari
 
 node "$root/build.mjs" --no-zip >/dev/null
-ssh "$host" "rm -rf $remote && mkdir -p $remote/extension"
+ssh "$host" "rm -rf $remote && mkdir -p $remote/extension $remote/app"
 scp -qr "$root/build/safari/." "$host:$remote/extension/"
+scp -qr "$root/safari/." "$host:$remote/app/"
 
 ssh "$host" bash -s <<EOF
 set -euo pipefail
@@ -34,6 +36,8 @@ xcrun safari-web-extension-converter extension \
   --macos-only --copy-resources --no-open --no-prompt --force >converter.log 2>&1 \
   || { cat converter.log; exit 1; }
 cd "project/Forum Dark Mode"
+# Own window texts from a locale catalog and German menu titles.
+/usr/bin/python3 $remote/app/patch_project.py $remote/app "Forum Dark Mode" "Forum Dark Mode.xcodeproj/project.pbxproj"
 # The converter derives the app's id from its name; the extension's id must
 # start with the app's, so both use the same prefix.
 sed -i '' 's/"de\.soulinfernode\.Forum-Dark-Mode"/de.soulinfernode.forumdarkmode/g' "Forum Dark Mode.xcodeproj/project.pbxproj"

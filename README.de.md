@@ -65,9 +65,10 @@ und [DarkFritz](https://github.com/SoulInfernoDE/darkfritz):
    und dem Wiki bekommen dunkle Gegenstücke über exakte Attribut-Selektoren.
    Die Seite und der gerade geschriebene Text bleiben unverändert.
 5. **Bilder:** Bilder werden nie invertiert. Bilder in Beiträgen bekommen
-   einen weißen Hintergrund, damit transparente Diagramme sichtbar bleiben;
-   Werbebanner werden etwas abgedunkelt und unter dem Mauszeiger in voller
-   Helligkeit gezeigt.
+   einen weißen Hintergrund, damit transparente Diagramme sichtbar bleiben.
+   Werbung (die Banner des Forums sowie Frames und Videoplayer seiner
+   Werbenetzwerke) wird abgedunkelt und unter dem Mauszeiger in voller
+   Helligkeit gezeigt; in Beiträge eingebettete Videos bleiben wie sie sind.
 6. **Cache:** Das Ergebnis wird pro Stylesheet im Browser zwischengespeichert.
    Ändert das Forum ein Stylesheet, wird nur dieses neu erzeugt. Alle dunklen
    Regeln stehen in einem Block `@media (prefers-color-scheme: dark)`, so
@@ -144,6 +145,12 @@ und Wiki.
 - aus: die berechneten Farben jedes Elements sind identisch mit dem Forum
   ohne Erweiterung.
 
+Safari 26.6 unter macOS 26.7 (von Hand, ohne Anmeldung): Die Erweiterung
+lädt (als App und als vorübergehende Erweiterung), das Popup zeigt die
+deutschen Texte und den Status, „An“ macht Forenliste, Themen und die
+Partnerseite dunkel, und die Werbe-Frames werden abgedunkelt. Das Fenster
+der macOS-App erscheint auf Deutsch.
+
 Was nicht geprüft wurde, steht unter [Einschränkungen](#einschränkungen).
 
 ## Einschränkungen
@@ -154,11 +161,15 @@ Was nicht geprüft wurde, steht unter [Einschränkungen](#einschränkungen).
   und werden vom Generator erfasst, wurden aber nicht angesehen.
 - Der **Einwilligungsdialog** der Consent-Verwaltung des Forums ist eine
   eigene Seite in einem Frame und bleibt hell.
-- Werbung und eingebettete Medien anderer Seiten (YouTube, Werbenetzwerke)
-  behalten ihre Farben; abgedunkelt werden sie nur, wenn sie in den
-  Bannerflächen des Forums stehen.
-- Safari: Die App baut mit Xcode 26 unter macOS 26, die Erweiterung wurde
-  in Safari selbst aber noch nicht ausprobiert.
+- Werbung anderer Seiten steckt in Frames, die keine Erweiterung umfärben
+  kann; sie wird nur abgedunkelt.
+- Safari: Ohne kostenpflichtiges Apple-Entwicklerkonto ist die App nur ad
+  hoc signiert, Safari verlangt „Nicht signierte Erweiterungen erlauben“
+  daher nach jedem Neustart erneut. Ob eine kostenlose Apple-ID („Personal
+  Team“ in Xcode) das vermeidet, ist noch nicht ausprobiert.
+- Logos und Bilder, die das Forum außerhalb von Beiträgen zeigt (etwa auf
+  der Partnerseite), behalten ihre Farben; dunkle Schrift darin ist auf der
+  dunklen Seite schwer lesbar.
 - Das Forum sperrt Browser, die von Testautomatisierung gesteuert werden (es
   zeigt dann einen Hinweis statt der Seite); die Prüfungen in `tools/`
   erreichen es daher womöglich nicht mehr.
@@ -184,6 +195,7 @@ tools/screenshots.mjs         Screenshots für die README
 tools/icons.mjs               PNG-Icons aus icon.svg
 tools/amo_sign.py             Einreichung bei addons.mozilla.org
 tools/safari.sh               Safari-App, gebaut auf einem Mac per SSH (Xcode)
+safari/                       Fenster und Menütexte der macOS-App (Sprachkatalog)
 ```
 
 ```bash

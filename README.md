@@ -59,8 +59,10 @@ and [DarkFritz](https://github.com/SoulInfernoDE/darkfritz):
    wiki get dark variants through exact attribute selectors. The page and
    the text being written stay untouched.
 5. **Pictures:** images are never inverted. Pictures in posts get a white
-   backdrop, so transparent diagrams stay visible; advertising banners are
-   dimmed a little and shown at full brightness under the pointer.
+   backdrop, so transparent diagrams stay visible. Advertising (the forum's
+   banners and the frames and video players of its ad networks) is dimmed
+   and shown at full brightness under the pointer; videos embedded in posts
+   stay as they are.
 6. **Cache:** the result is cached per stylesheet in the browser. When the
    forum changes a stylesheet, only that one is generated again. All dark
    rules sit in one `@media (prefers-color-scheme: dark)` block, so "Follow
@@ -131,6 +133,11 @@ page, error page (thread not found), blog and wiki.
 - off: the computed colors of every element are identical to the forum
   without the extension.
 
+Safari 26.6 on macOS 26.7 (by hand, logged out): the extension loads (as an
+app and as a temporary extension), the popup shows the German texts and its
+status, "On" turns forum list, threads and the partner page dark, and the
+ad frames are dimmed. The window of the macOS app is shown in German.
+
 See [Limitations](#limitations) for what has not been checked.
 
 ## Limitations
@@ -141,11 +148,15 @@ See [Limitations](#limitations) for what has not been checked.
   generator, but have not been looked at.
 - The **consent dialog** of the forum's consent manager is a separate page
   in a frame and keeps its light look.
-- Advertising and embedded media from other sites (YouTube, ad networks)
-  keep their own colors; they are only dimmed when they are part of the
-  forum's banner units.
-- Safari: the app builds with Xcode 26 on macOS 26, but the extension has
-  not been tried in Safari itself yet.
+- Advertising from other sites is shown in frames that no extension can
+  recolor; it is only dimmed.
+- Safari: without a paid Apple developer account the app is signed ad hoc,
+  so Safari needs "Allow unsigned extensions" again after every restart.
+  Whether a free Apple ID ("Personal Team" in Xcode) avoids that has not
+  been tried.
+- Logos and pictures that the forum shows outside posts (for example on the
+  partner page) keep their colors; dark lettering in them is hard to read
+  on the dark page.
 - The forum blocks browsers driven by test automation (it shows a notice
   instead of the page), so the checks in `tools/` may no longer reach it.
 - On the very first visit, and after the forum changed its style, a page
@@ -169,6 +180,7 @@ tools/screenshots.mjs         README screenshots
 tools/icons.mjs               PNG icons from icon.svg
 tools/amo_sign.py             submission to addons.mozilla.org
 tools/safari.sh               Safari app built on a Mac over SSH (Xcode)
+safari/                       window and menu texts of the macOS app (locale catalog)
 ```
 
 ```bash

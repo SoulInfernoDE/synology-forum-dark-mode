@@ -21,6 +21,13 @@
     // little, full brightness while the pointer is on them.
     `:is(.sfBannerUnit,.sfCodeUnit,.samBannerUnit,.samCodeUnit) :is(img,iframe,video)${B}{filter:brightness(.78) contrast(1.05);transition:filter .2s}`,
     `:is(.sfBannerUnit,.sfCodeUnit,.samBannerUnit,.samCodeUnit) :is(img,iframe,video)${B}:hover{filter:none}`,
+    // Ads of the forum's ad networks come as frames and video players from
+    // other sites, mostly on white: they cannot be recolored, only dimmed.
+    // Outside posts, the editor and wiki articles every frame or video on
+    // these pages is advertising; embedded videos in posts stay untouched,
+    // and so does the consent dialog.
+    `:is(iframe,video,ins.adsbygoogle):not(:is(.bbWrapper,.fr-element,.mw-parser-output,[id^="sp_message"]) *)${B}{filter:brightness(.6);transition:filter .2s}`,
+    `:is(iframe,video,ins.adsbygoogle):not(:is(.bbWrapper,.fr-element,.mw-parser-output,[id^="sp_message"]) *)${B}:hover{filter:none}`,
 
     // Pictures in posts keep their colors. Transparent ones (diagrams, logos
     // with dark lines) would vanish on a dark page, so they get the white
