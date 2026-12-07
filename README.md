@@ -7,7 +7,7 @@
 An **unofficial** dark theme for the German community forum
 [synology-forum.de](https://www.synology-forum.de), as a browser extension
 for Firefox (desktop and Android) and Chromium based browsers (Chrome, Edge,
-Brave, Vivaldi …).
+Brave, Vivaldi …), and as a userscript for Safari on Mac, iPhone and iPad.
 
 - **Follow system** (default), **On** or **Off**, switched from the toolbar
   button. The choice applies at once to every open forum tab.
@@ -76,6 +76,8 @@ and [DarkFritz](https://github.com/SoulInfernoDE/darkfritz):
 - No network requests, no data collection, no analytics. The extension does
   not read form fields, passwords, private messages or session data.
 - The setting and the generated theme are stored locally in the browser.
+- The userscript does the same; it runs only on these two addresses and
+  keeps its data in the storage of the userscript manager.
 
 ## Installation
 
@@ -91,22 +93,36 @@ and [DarkFritz](https://github.com/SoulInfernoDE/darkfritz):
   are no automatic updates: unpack a new release over the old folder and
   press "Reload" on the extensions page.
 
-- **Safari (macOS):** Safari only loads extensions that come inside a
-  macOS app. `tools/safari.sh <mac> [team-id]` builds that app on a Mac with
-  Xcode (`dist/synology-forum-dark-mode-<version>-safari.zip`).
-  - **With a free Apple ID** (recommended for your own Mac): add the Apple
-    ID in Xcode → Settings → Apple Accounts, create an "Apple Development"
-    certificate there (Manage Certificates → +) and pass the team ID (the
-    `OU` of that certificate) as second argument. Someone has to be logged
-    in at the Mac's screen, since signing runs in that session. Copy "Forum
-    Dark Mode.app" to Applications, open it once and enable the extension
-    under Safari → Settings → Extensions. It stays enabled across restarts.
-    The certificate is valid for one year; build again after that.
-  - **Without an Apple ID** the app is signed ad hoc: Safari then needs
-    Settings → Developer → "Allow unsigned extensions", and asks for it
-    again after every restart.
-  - Apps for other Macs and the App Store need a paid Apple developer
-    account.
+- **Safari on Mac, iPhone and iPad:** see [Safari](#safari) below.
+- **Other browsers with a userscript manager** (Tampermonkey,
+  Violentmonkey): open the [userscript](https://raw.githubusercontent.com/SoulInfernoDE/synology-forum-dark-mode/main/userscript/synology-forum-dark-mode.user.js) and confirm the
+  installation. The manager's menu has "Dark theme: Follow system / On /
+  Off".
+
+### Safari
+
+A Safari extension for other people's Macs needs a paid Apple developer
+account. Instead, the dark theme comes as a userscript for the free, open source app
+[Userscripts](https://apps.apple.com/app/userscripts/id1463298887). It is
+the same code as the extension and keeps itself up to date.
+
+1. Install **Userscripts** from the App Store and open it once.
+2. Turn it on in Safari: on the Mac in Safari → Settings → Extensions, on
+   iPhone and iPad in Settings → Apps → Safari → Extensions.
+
+   ![Safari settings with Userscripts turned on](docs/screenshots/userscript-safari-en.png)
+
+3. Open the [userscript](https://raw.githubusercontent.com/SoulInfernoDE/synology-forum-dark-mode/main/userscript/synology-forum-dark-mode.user.js) in Safari, click the Userscripts button
+   next to the address bar (allow access to the site if Safari asks), then
+   "Click to install" and "Install".
+
+   ![Userscripts offers to install the script](docs/screenshots/userscript-detected.png)
+   ![The install dialog of Userscripts](docs/screenshots/userscript-install.png)
+
+When Safari asks, allow Userscripts on synology-forum.de. The forum is dark
+whenever the system is in dark mode. Userscripts has no menu for the
+userscript, so "On" and "Off" are not available there; to turn the theme
+off, switch the script off in the Userscripts button.
 
 ### Building it yourself
 
@@ -115,8 +131,11 @@ node build.mjs
 ```
 
 This writes `dist/synology-forum-dark-mode-<version>-firefox.zip` and
-`dist/synology-forum-dark-mode-<version>-chromium.zip`, and the unpacked
-folders in `build/`. For a test in Firefox open `about:debugging` → "This
+`dist/synology-forum-dark-mode-<version>-chromium.zip`, the unpacked
+folders in `build/` and the userscript
+`userscript/synology-forum-dark-mode.user.js` (part of the repository,
+since userscript managers install and update it from there; raise the
+version in `extension/manifest.base.json` to hand out an update). For a test in Firefox open `about:debugging` → "This
 Firefox" → "Load Temporary Add-on…" and pick `build/firefox/manifest.json`
 (removed when Firefox closes).
 
@@ -124,6 +143,25 @@ Firefox" → "Load Temporary Add-on…" and pick `build/firefox/manifest.json`
 (listing texts in `docs/amo-listing.json`) and fetches the signed XPI once it
 is approved. The API credentials are stored once in the keyring with
 `python3 tools/amo_sign.py --store`.
+
+**Safari app** (for developers): `tools/safari.sh <mac> [team-id]` wraps
+the extension in a macOS app on a Mac with Xcode
+(`dist/synology-forum-dark-mode-<version>-safari.zip`). It runs only on the
+Mac it was built on.
+
+- **With a free Apple ID:** add the Apple ID in Xcode → Settings → Apple
+  Accounts, create an "Apple Development" certificate there (Manage
+  Certificates → +) and pass the team ID (the `OU` of that certificate) as
+  second argument. Someone has to be logged in at the Mac's screen, since
+  signing runs in that session. Copy "Forum Dark Mode.app" to
+  Applications, open it once and enable the extension under Safari →
+  Settings → Extensions. It stays enabled across restarts. The certificate
+  is valid for one year; build again after that.
+- **Without an Apple ID** the app is signed ad hoc: Safari then needs
+  Settings → Developer → "Allow unsigned extensions", and asks for it
+  again after every restart.
+- An app for other Macs and the App Store needs a paid Apple developer
+  account.
 
 ## Tested
 
@@ -146,7 +184,9 @@ app and as a temporary extension), the popup shows the German texts and its
 status, "On" turns forum list, threads and the partner page dark, and the
 ad frames are dimmed. The window of the macOS app is shown in German.
 Signed with a free Apple ID (Xcode 26.6), the extension stays enabled after
-Safari is restarted, without "Allow unsigned extensions".
+Safari is restarted, without "Allow unsigned extensions". The userscript,
+installed with Userscripts 4.8.6 as described above, runs on the forum and
+the wiki and generates and stores their dark themes.
 
 See [Limitations](#limitations) for what has not been checked.
 
@@ -160,10 +200,12 @@ See [Limitations](#limitations) for what has not been checked.
   in a frame and keeps its light look.
 - Advertising from other sites is shown in frames that no extension can
   recolor; it is only dimmed.
-- Safari: the app can only be built on a Mac with Xcode, and without a
-  paid Apple developer account it runs only on the Mac it was built on.
-  Xcode 27 and later run only on Macs with Apple silicon; on Intel Macs
-  Xcode 26 builds it.
+- Safari: the userscript follows the system only (Userscripts has no menu
+  for "On" and "Off"). It was tried on the Mac; iPhone and iPad follow the
+  instructions of Userscripts and have not been tried. The Safari app can
+  only be built on a Mac with Xcode and runs only on that Mac without a
+  paid Apple developer account; Xcode 27 and later need Apple silicon, on
+  Intel Macs Xcode 26 builds it.
 - Logos and pictures that the forum shows outside posts (for example on the
   partner page) keep their colors; dark lettering in them is hard to read
   on the dark page.
@@ -182,7 +224,7 @@ extension/lib/extras.js       hand-written additions (pictures, user colors)
 extension/content/content.js  reading the styles, cache, applying, modes
 extension/popup/              toolbar menu
 extension/_locales/           texts (en is the base and fallback, de)
-build.mjs                     Firefox and Chromium builds
+build.mjs                     Firefox, Chromium, Safari and userscript builds
 tests/                        unit tests (node --test)
 tools/check.mjs               checks against the live forum (headless Firefox)
 tools/chromium-check.mjs      the same with Chromium on a test machine (SSH)
@@ -190,6 +232,8 @@ tools/screenshots.mjs         README screenshots
 tools/icons.mjs               PNG icons from icon.svg
 tools/amo_sign.py             submission to addons.mozilla.org
 tools/safari.sh               Safari app built on a Mac over SSH (Xcode)
+userscript/host.js            storage and menu of the userscript build
+userscript/*.user.js          generated userscript (installed from here)
 safari/                       window and menu texts of the macOS app (locale catalog)
 ```
 

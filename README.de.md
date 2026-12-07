@@ -7,7 +7,8 @@
 Ein **inoffizielles** dunkles Design für das deutsche Community-Forum
 [synology-forum.de](https://www.synology-forum.de), als Browser-Erweiterung
 für Firefox (Desktop und Android) und Chromium-basierte Browser (Chrome,
-Edge, Brave, Vivaldi …).
+Edge, Brave, Vivaldi …) und als Userscript für Safari auf Mac, iPhone und
+iPad.
 
 - **Wie das System** (Voreinstellung), **An** oder **Aus**, umschaltbar über
   den Button in der Symbolleiste. Die Wahl gilt sofort für alle offenen
@@ -85,6 +86,8 @@ und [DarkFritz](https://github.com/SoulInfernoDE/darkfritz):
   oder Sitzungsdaten.
 - Die Einstellung und das erzeugte Design werden lokal im Browser
   gespeichert.
+- Das Userscript verhält sich genauso; es läuft nur auf diesen beiden
+  Adressen und legt seine Daten im Speicher des Userscript-Managers ab.
 
 ## Installation
 
@@ -101,23 +104,38 @@ und [DarkFritz](https://github.com/SoulInfernoDE/darkfritz):
   Updates: ein neues Release über den alten Ordner entpacken und auf der
   Erweiterungsseite „Neu laden“ drücken.
 
-- **Safari (macOS):** Safari lädt Erweiterungen nur, wenn sie in einer
-  macOS-App stecken. `tools/safari.sh <mac> [team-id]` baut diese App auf
-  einem Mac mit Xcode (`dist/synology-forum-dark-mode-<version>-safari.zip`).
-  - **Mit einer kostenlosen Apple-ID** (empfohlen für den eigenen Mac): die
-    Apple-ID in Xcode → Settings → Apple Accounts eintragen, dort ein
-    „Apple Development“-Zertifikat anlegen (Manage Certificates → +) und die
-    Team-ID (das `OU` dieses Zertifikats) als zweites Argument angeben. Am
-    Bildschirm des Macs muss jemand angemeldet sein, denn das Signieren läuft
-    in dieser Sitzung. „Forum Dark Mode.app“ in den Programme-Ordner
-    kopieren, einmal öffnen und die Erweiterung unter Safari → Einstellungen
-    → Erweiterungen aktivieren. Sie bleibt auch nach Neustarts aktiv. Das
-    Zertifikat gilt ein Jahr; danach neu bauen.
-  - **Ohne Apple-ID** ist die App nur ad hoc signiert: Safari braucht dann
-    Einstellungen → Entwickler → „Nicht signierte Erweiterungen erlauben“
-    und fragt danach nach jedem Neustart erneut.
-  - Apps für andere Macs und den App Store brauchen ein kostenpflichtiges
-    Apple-Entwicklerkonto.
+- **Safari auf Mac, iPhone und iPad:** siehe [Safari](#safari) unten.
+- **Andere Browser mit Userscript-Manager** (Tampermonkey, Violentmonkey):
+  das [Userscript](https://raw.githubusercontent.com/SoulInfernoDE/synology-forum-dark-mode/main/userscript/synology-forum-dark-mode.user.js) öffnen und die Installation bestätigen. Im Menü
+  des Managers steht „Dunkles Design: Wie das System / An / Aus“.
+
+### Safari
+
+Eine Safari-Erweiterung für die Macs anderer Leute braucht ein
+kostenpflichtiges Apple-Entwicklerkonto. Das dunkle Design gibt es deshalb
+als Userscript für die kostenlose, quelloffene App
+[Userscripts](https://apps.apple.com/de/app/userscripts/id1463298887). Es ist
+derselbe Code wie die Erweiterung und hält sich selbst aktuell.
+
+1. **Userscripts** aus dem App Store installieren und einmal öffnen.
+2. In Safari einschalten: auf dem Mac unter Safari → Einstellungen →
+   Erweiterungen, auf iPhone und iPad unter Einstellungen → Apps → Safari →
+   Erweiterungen.
+
+   ![Safari-Einstellungen mit eingeschaltetem Userscripts](docs/screenshots/userscript-safari-de.png)
+
+3. Das [Userscript](https://raw.githubusercontent.com/SoulInfernoDE/synology-forum-dark-mode/main/userscript/synology-forum-dark-mode.user.js) in Safari öffnen, auf die Userscripts-Taste neben
+   der Adressleiste klicken (den Zugriff auf die Seite erlauben, falls Safari
+   fragt), dann „Click to install“ und „Install“.
+
+   ![Userscripts bietet an, das Skript zu installieren](docs/screenshots/userscript-detected.png)
+   ![Der Installationsdialog von Userscripts](docs/screenshots/userscript-install.png)
+
+Wenn Safari fragt, Userscripts auf synology-forum.de erlauben. Das Forum ist
+dunkel, sobald das System im dunklen Modus ist. Userscripts hat kein Menü
+für das Skript, „An“ und „Aus“ gibt es dort also nicht; zum Abschalten das
+Skript über die Userscripts-Taste ausschalten. Die App selbst ist nur auf
+Englisch.
 
 ### Selbst bauen
 
@@ -126,8 +144,11 @@ node build.mjs
 ```
 
 Das schreibt `dist/synology-forum-dark-mode-<version>-firefox.zip` und
-`dist/synology-forum-dark-mode-<version>-chromium.zip` sowie die entpackten
-Ordner in `build/`. Zum Testen in Firefox `about:debugging` → „Dieser
+`dist/synology-forum-dark-mode-<version>-chromium.zip`, die entpackten
+Ordner in `build/` und das Userscript
+`userscript/synology-forum-dark-mode.user.js` (gehört zum Repository, weil
+Userscript-Manager es von dort installieren und aktualisieren; für ein
+Update die Version in `extension/manifest.base.json` erhöhen). Zum Testen in Firefox `about:debugging` → „Dieser
 Firefox“ → „Temporäres Add-on laden…“ öffnen und `build/firefox/manifest.json`
 wählen (wird beim Schließen von Firefox entfernt).
 
@@ -135,6 +156,26 @@ wählen (wird beim Schließen von Firefox entfernt).
 ein (Texte des Eintrags in `docs/amo-listing.json`) und holt die signierte
 XPI, sobald sie freigegeben ist. Die API-Zugangsdaten werden einmalig mit
 `python3 tools/amo_sign.py --store` im Schlüsselbund gespeichert.
+
+**Safari-App** (für Entwickler): `tools/safari.sh <mac> [team-id]` verpackt
+die Erweiterung auf einem Mac mit Xcode in eine macOS-App
+(`dist/synology-forum-dark-mode-<version>-safari.zip`). Sie läuft nur auf
+dem Mac, auf dem sie gebaut wurde.
+
+- **Mit einer kostenlosen Apple-ID:** die Apple-ID in Xcode → Settings →
+  Apple Accounts eintragen, dort ein „Apple Development“-Zertifikat anlegen
+  (Manage Certificates → +) und die Team-ID (das `OU` dieses Zertifikats)
+  als zweites Argument angeben. Am Bildschirm des Macs muss jemand
+  angemeldet sein, denn das Signieren läuft in dieser Sitzung. „Forum Dark
+  Mode.app“ in den Programme-Ordner kopieren, einmal öffnen und die
+  Erweiterung unter Safari → Einstellungen → Erweiterungen aktivieren. Sie
+  bleibt auch nach Neustarts aktiv. Das Zertifikat gilt ein Jahr; danach
+  neu bauen.
+- **Ohne Apple-ID** ist die App nur ad hoc signiert: Safari braucht dann
+  Einstellungen → Entwickler → „Nicht signierte Erweiterungen erlauben“ und
+  fragt danach nach jedem Neustart erneut.
+- Eine App für andere Macs und den App Store braucht ein kostenpflichtiges
+  Apple-Entwicklerkonto.
 
 ## Getestet
 
@@ -159,7 +200,9 @@ deutschen Texte und den Status, „An“ macht Forenliste, Themen und die
 Partnerseite dunkel, und die Werbe-Frames werden abgedunkelt. Das Fenster
 der macOS-App erscheint auf Deutsch. Mit einer kostenlosen Apple-ID signiert
 (Xcode 26.6) bleibt die Erweiterung nach einem Neustart von Safari aktiv,
-ohne „Nicht signierte Erweiterungen erlauben“.
+ohne „Nicht signierte Erweiterungen erlauben“. Das Userscript, wie oben
+beschrieben mit Userscripts 4.8.6 installiert, läuft auf Forum und Wiki und
+erzeugt und speichert deren dunkle Designs.
 
 Was nicht geprüft wurde, steht unter [Einschränkungen](#einschränkungen).
 
@@ -173,10 +216,12 @@ Was nicht geprüft wurde, steht unter [Einschränkungen](#einschränkungen).
   eigene Seite in einem Frame und bleibt hell.
 - Werbung anderer Seiten steckt in Frames, die keine Erweiterung umfärben
   kann; sie wird nur abgedunkelt.
-- Safari: Die App lässt sich nur auf einem Mac mit Xcode bauen und läuft
-  ohne kostenpflichtiges Apple-Entwicklerkonto nur auf dem Mac, auf dem sie
-  gebaut wurde. Xcode 27 und neuer laufen nur auf Macs mit Apple Silicon;
-  auf Intel-Macs baut Xcode 26 sie.
+- Safari: Das Userscript folgt nur dem System (Userscripts hat kein Menü
+  für „An“ und „Aus“). Ausprobiert wurde es auf dem Mac; iPhone und iPad
+  folgen der Anleitung von Userscripts und wurden nicht ausprobiert. Die
+  Safari-App lässt sich nur auf einem Mac mit Xcode bauen und läuft ohne
+  kostenpflichtiges Apple-Entwicklerkonto nur auf diesem Mac; Xcode 27 und
+  neuer brauchen Apple Silicon, auf Intel-Macs baut Xcode 26 sie.
 - Logos und Bilder, die das Forum außerhalb von Beiträgen zeigt (etwa auf
   der Partnerseite), behalten ihre Farben; dunkle Schrift darin ist auf der
   dunklen Seite schwer lesbar.
@@ -197,7 +242,7 @@ extension/lib/extras.js       handgeschriebene Ergänzungen (Bilder, Nutzerfarbe
 extension/content/content.js  Stile lesen, Cache, Anwenden, Modi
 extension/popup/              Menü der Symbolleiste
 extension/_locales/           Texte (en ist Basis und Rückfall, de)
-build.mjs                     Builds für Firefox und Chromium
+build.mjs                     Builds für Firefox, Chromium, Safari und das Userscript
 tests/                        Unit-Tests (node --test)
 tools/check.mjs               Prüfung am echten Forum (headless Firefox)
 tools/chromium-check.mjs      dieselbe Prüfung mit Chromium auf einem Testrechner (SSH)
@@ -205,6 +250,8 @@ tools/screenshots.mjs         Screenshots für die README
 tools/icons.mjs               PNG-Icons aus icon.svg
 tools/amo_sign.py             Einreichung bei addons.mozilla.org
 tools/safari.sh               Safari-App, gebaut auf einem Mac per SSH (Xcode)
+userscript/host.js            Speicher und Menü der Userscript-Fassung
+userscript/*.user.js          erzeugtes Userscript (wird von hier installiert)
 safari/                       Fenster und Menütexte der macOS-App (Sprachkatalog)
 ```
 

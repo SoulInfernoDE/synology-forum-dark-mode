@@ -17,7 +17,8 @@
   if (window.__forumDarkContent) return;
   window.__forumDarkContent = true;
 
-  const api = globalThis.browser || globalThis.chrome;
+  // The userscript build brings its own storage (ForumDark.host).
+  const api = (globalThis.ForumDark && globalThis.ForumDark.host) || globalThis.browser || globalThis.chrome;
   const F = globalThis.ForumDark;
   const MEDIA = { auto: "(prefers-color-scheme: dark)", dark: "all", light: "not all" };
   // Always part of the dark block: native controls and scrollbars.
