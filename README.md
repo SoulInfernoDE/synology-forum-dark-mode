@@ -2,7 +2,9 @@
 
 <p align="center"><img src="extension/icons/icon.svg" width="128" alt="Logo: a speech bubble with a crescent moon"></p>
 
-[Deutsche Fassung](README.de.md)
+<p align="center">
+  <a href="README.de.md">Deutsche Fassung</a>
+</p>
 
 An **unofficial** dark theme for the German community forum
 [synology-forum.de](https://www.synology-forum.de), as a browser extension

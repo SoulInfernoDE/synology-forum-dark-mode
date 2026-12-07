@@ -2,7 +2,9 @@
 
 <p align="center"><img src="extension/icons/icon.svg" width="128" alt="Logo: eine Sprechblase mit Mondsichel"></p>
 
-[English version](README.md)
+<p align="center">
+  <a href="README.md">English version</a>
+</p>
 
 Ein **inoffizielles** dunkles Design für das deutsche Community-Forum
 [synology-forum.de](https://www.synology-forum.de), als Browser-Erweiterung
