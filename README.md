@@ -92,13 +92,21 @@ and [DarkFritz](https://github.com/SoulInfernoDE/darkfritz):
   press "Reload" on the extensions page.
 
 - **Safari (macOS):** Safari only loads extensions that come inside a
-  macOS app. `tools/safari.sh <mac>` builds that app on a Mac with Xcode
-  (`dist/synology-forum-dark-mode-<version>-safari.zip`). Without an Apple
-  developer certificate it is signed ad hoc: copy "Forum Dark Mode.app" to
-  Applications, open it once, turn on Safari → Settings → Developer → "Allow
-  unsigned extensions" (Safari asks for this again after every restart) and
-  enable the extension under Settings → Extensions. A version for the App
-  Store needs a paid Apple developer account.
+  macOS app. `tools/safari.sh <mac> [team-id]` builds that app on a Mac with
+  Xcode (`dist/synology-forum-dark-mode-<version>-safari.zip`).
+  - **With a free Apple ID** (recommended for your own Mac): add the Apple
+    ID in Xcode → Settings → Apple Accounts, create an "Apple Development"
+    certificate there (Manage Certificates → +) and pass the team ID (the
+    `OU` of that certificate) as second argument. Someone has to be logged
+    in at the Mac's screen, since signing runs in that session. Copy "Forum
+    Dark Mode.app" to Applications, open it once and enable the extension
+    under Safari → Settings → Extensions. It stays enabled across restarts.
+    The certificate is valid for one year; build again after that.
+  - **Without an Apple ID** the app is signed ad hoc: Safari then needs
+    Settings → Developer → "Allow unsigned extensions", and asks for it
+    again after every restart.
+  - Apps for other Macs and the App Store need a paid Apple developer
+    account.
 
 ### Building it yourself
 
@@ -137,6 +145,8 @@ Safari 26.6 on macOS 26.7 (by hand, logged out): the extension loads (as an
 app and as a temporary extension), the popup shows the German texts and its
 status, "On" turns forum list, threads and the partner page dark, and the
 ad frames are dimmed. The window of the macOS app is shown in German.
+Signed with a free Apple ID (Xcode 26.6), the extension stays enabled after
+Safari is restarted, without "Allow unsigned extensions".
 
 See [Limitations](#limitations) for what has not been checked.
 
@@ -150,10 +160,10 @@ See [Limitations](#limitations) for what has not been checked.
   in a frame and keeps its light look.
 - Advertising from other sites is shown in frames that no extension can
   recolor; it is only dimmed.
-- Safari: without a paid Apple developer account the app is signed ad hoc,
-  so Safari needs "Allow unsigned extensions" again after every restart.
-  Whether a free Apple ID ("Personal Team" in Xcode) avoids that has not
-  been tried.
+- Safari: the app can only be built on a Mac with Xcode, and without a
+  paid Apple developer account it runs only on the Mac it was built on.
+  Xcode 27 and later run only on Macs with Apple silicon; on Intel Macs
+  Xcode 26 builds it.
 - Logos and pictures that the forum shows outside posts (for example on the
   partner page) keep their colors; dark lettering in them is hard to read
   on the dark page.

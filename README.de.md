@@ -102,14 +102,22 @@ und [DarkFritz](https://github.com/SoulInfernoDE/darkfritz):
   Erweiterungsseite „Neu laden“ drücken.
 
 - **Safari (macOS):** Safari lädt Erweiterungen nur, wenn sie in einer
-  macOS-App stecken. `tools/safari.sh <mac>` baut diese App auf einem Mac mit
-  Xcode (`dist/synology-forum-dark-mode-<version>-safari.zip`). Ohne
-  Apple-Entwicklerzertifikat ist sie nur ad hoc signiert: „Forum Dark
-  Mode.app“ in den Programme-Ordner kopieren, einmal öffnen, in Safari →
-  Einstellungen → Entwickler „Nicht signierte Erweiterungen erlauben“
-  einschalten (fragt Safari nach jedem Neustart erneut) und die Erweiterung
-  unter Einstellungen → Erweiterungen aktivieren. Für den App Store braucht
-  es ein kostenpflichtiges Apple-Entwicklerkonto.
+  macOS-App stecken. `tools/safari.sh <mac> [team-id]` baut diese App auf
+  einem Mac mit Xcode (`dist/synology-forum-dark-mode-<version>-safari.zip`).
+  - **Mit einer kostenlosen Apple-ID** (empfohlen für den eigenen Mac): die
+    Apple-ID in Xcode → Settings → Apple Accounts eintragen, dort ein
+    „Apple Development“-Zertifikat anlegen (Manage Certificates → +) und die
+    Team-ID (das `OU` dieses Zertifikats) als zweites Argument angeben. Am
+    Bildschirm des Macs muss jemand angemeldet sein, denn das Signieren läuft
+    in dieser Sitzung. „Forum Dark Mode.app“ in den Programme-Ordner
+    kopieren, einmal öffnen und die Erweiterung unter Safari → Einstellungen
+    → Erweiterungen aktivieren. Sie bleibt auch nach Neustarts aktiv. Das
+    Zertifikat gilt ein Jahr; danach neu bauen.
+  - **Ohne Apple-ID** ist die App nur ad hoc signiert: Safari braucht dann
+    Einstellungen → Entwickler → „Nicht signierte Erweiterungen erlauben“
+    und fragt danach nach jedem Neustart erneut.
+  - Apps für andere Macs und den App Store brauchen ein kostenpflichtiges
+    Apple-Entwicklerkonto.
 
 ### Selbst bauen
 
@@ -149,7 +157,9 @@ Safari 26.6 unter macOS 26.7 (von Hand, ohne Anmeldung): Die Erweiterung
 lädt (als App und als vorübergehende Erweiterung), das Popup zeigt die
 deutschen Texte und den Status, „An“ macht Forenliste, Themen und die
 Partnerseite dunkel, und die Werbe-Frames werden abgedunkelt. Das Fenster
-der macOS-App erscheint auf Deutsch.
+der macOS-App erscheint auf Deutsch. Mit einer kostenlosen Apple-ID signiert
+(Xcode 26.6) bleibt die Erweiterung nach einem Neustart von Safari aktiv,
+ohne „Nicht signierte Erweiterungen erlauben“.
 
 Was nicht geprüft wurde, steht unter [Einschränkungen](#einschränkungen).
 
@@ -163,10 +173,10 @@ Was nicht geprüft wurde, steht unter [Einschränkungen](#einschränkungen).
   eigene Seite in einem Frame und bleibt hell.
 - Werbung anderer Seiten steckt in Frames, die keine Erweiterung umfärben
   kann; sie wird nur abgedunkelt.
-- Safari: Ohne kostenpflichtiges Apple-Entwicklerkonto ist die App nur ad
-  hoc signiert, Safari verlangt „Nicht signierte Erweiterungen erlauben“
-  daher nach jedem Neustart erneut. Ob eine kostenlose Apple-ID („Personal
-  Team“ in Xcode) das vermeidet, ist noch nicht ausprobiert.
+- Safari: Die App lässt sich nur auf einem Mac mit Xcode bauen und läuft
+  ohne kostenpflichtiges Apple-Entwicklerkonto nur auf dem Mac, auf dem sie
+  gebaut wurde. Xcode 27 und neuer laufen nur auf Macs mit Apple Silicon;
+  auf Intel-Macs baut Xcode 26 sie.
 - Logos und Bilder, die das Forum außerhalb von Beiträgen zeigt (etwa auf
   der Partnerseite), behalten ihre Farben; dunkle Schrift darin ist auf der
   dunklen Seite schwer lesbar.
