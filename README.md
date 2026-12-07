@@ -106,16 +106,21 @@ and [DarkFritz](https://github.com/SoulInfernoDE/darkfritz):
 A Safari extension for other people's Macs needs a paid Apple developer
 account. Instead, the dark theme comes as a userscript for the free, open source app
 [Userscripts](https://apps.apple.com/app/userscripts/id1463298887). It is
-the same code as the extension and keeps itself up to date.
+the same code as the extension and keeps itself up to date. The app is in
+English only.
 
-<p align="center"><a href="https://apps.apple.com/app/userscripts/id1463298887"><img src="docs/badges/step1-en.svg" width="230" alt="1. Get Userscripts"></a><img src="docs/badges/arrow.svg" width="28" alt="then"><img src="docs/badges/step2-en.svg" width="230" alt="2. Turn it on in the Safari settings"><img src="docs/badges/arrow.svg" width="28" alt="then"><a href="https://raw.githubusercontent.com/SoulInfernoDE/synology-forum-dark-mode/main/userscript/synology-forum-dark-mode.user.js"><img src="docs/badges/step3-en.svg" width="230" alt="3. Install userscript"></a></p>
+<p align="center"><a href="https://apps.apple.com/app/userscripts/id1463298887"><img src="docs/badges/step1-en.svg" width="230" alt="1. Get Userscripts"></a><img src="docs/badges/arrow.svg" width="28" alt="then"><img src="docs/badges/step2-en.svg" width="230" alt="2. Turn it on with the button in the Userscripts app"><img src="docs/badges/arrow.svg" width="28" alt="then"><a href="https://raw.githubusercontent.com/SoulInfernoDE/synology-forum-dark-mode/main/userscript/synology-forum-dark-mode.user.js"><img src="docs/badges/step3-en.svg" width="230" alt="3. Install userscript"></a></p>
 
-1. Install **Userscripts** from the App Store and open it once.
+1. Install **Userscripts** from the App Store.
 
    <a href="https://apps.apple.com/app/userscripts/id1463298887"><img src="docs/badges/step1-en.svg" width="230" alt="1. Get Userscripts"></a>
 
-2. Turn it on in Safari: on the Mac in Safari → Settings → Extensions, on
-   iPhone and iPad in Settings → Apps → Safari → Extensions.
+2. Turn it on: on the Mac, open the **Userscripts** app and click **"Open
+   Safari Settings"**. Safari opens its settings right at Userscripts; tick
+   the box there. (If Safari offers to turn on the new extension at the
+   top, that works too.) On iPhone and iPad: Settings → Apps → Safari → Extensions.
+
+   <img src="docs/screenshots/userscript-app.png" width="360" alt="The Userscripts app with the button Open Safari Settings">
 
    ![Safari settings with Userscripts turned on](docs/screenshots/userscript-safari-en.png)
 

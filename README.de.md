@@ -118,17 +118,22 @@ Eine Safari-Erweiterung für die Macs anderer Leute braucht ein
 kostenpflichtiges Apple-Entwicklerkonto. Das dunkle Design gibt es deshalb
 als Userscript für die kostenlose, quelloffene App
 [Userscripts](https://apps.apple.com/de/app/userscripts/id1463298887). Es ist
-derselbe Code wie die Erweiterung und hält sich selbst aktuell.
+derselbe Code wie die Erweiterung und hält sich selbst aktuell. Die App gibt
+es nur auf Englisch, deshalb heißen ihre Knöpfe unten englisch.
 
-<p align="center"><a href="https://apps.apple.com/de/app/userscripts/id1463298887"><img src="docs/badges/step1-de.svg" width="230" alt="1. Userscripts laden"></a><img src="docs/badges/arrow.svg" width="28" alt="dann"><img src="docs/badges/step2-de.svg" width="230" alt="2. In den Safari-Einstellungen einschalten"><img src="docs/badges/arrow.svg" width="28" alt="dann"><a href="https://raw.githubusercontent.com/SoulInfernoDE/synology-forum-dark-mode/main/userscript/synology-forum-dark-mode.user.js"><img src="docs/badges/step3-de.svg" width="230" alt="3. Script installieren"></a></p>
+<p align="center"><a href="https://apps.apple.com/de/app/userscripts/id1463298887"><img src="docs/badges/step1-de.svg" width="230" alt="1. Userscripts laden"></a><img src="docs/badges/arrow.svg" width="28" alt="dann"><img src="docs/badges/step2-de.svg" width="230" alt="2. Mit dem Knopf in der Userscripts-App einschalten"><img src="docs/badges/arrow.svg" width="28" alt="dann"><a href="https://raw.githubusercontent.com/SoulInfernoDE/synology-forum-dark-mode/main/userscript/synology-forum-dark-mode.user.js"><img src="docs/badges/step3-de.svg" width="230" alt="3. Script installieren"></a></p>
 
-1. **Userscripts** aus dem App Store installieren und einmal öffnen.
+1. **Userscripts** aus dem App Store installieren.
 
    <a href="https://apps.apple.com/de/app/userscripts/id1463298887"><img src="docs/badges/step1-de.svg" width="230" alt="1. Userscripts laden"></a>
 
-2. In Safari einschalten: auf dem Mac unter Safari → Einstellungen →
-   Erweiterungen, auf iPhone und iPad unter Einstellungen → Apps → Safari →
-   Erweiterungen.
+2. Einschalten: Auf dem Mac die App **Userscripts** öffnen und auf **„Open
+   Safari Settings“** klicken. Safari öffnet seine Einstellungen gleich bei
+   Userscripts; dort das Häkchen setzen. (Zeigt Safari oben „Erweiterung
+   aktivieren“, geht auch das.) Auf iPhone und iPad: Einstellungen → Apps →
+   Safari → Erweiterungen.
+
+   <img src="docs/screenshots/userscript-app.png" width="360" alt="Die App Userscripts mit dem Knopf Open Safari Settings">
 
    ![Safari-Einstellungen mit eingeschaltetem Userscripts](docs/screenshots/userscript-safari-de.png)
 
@@ -146,8 +151,7 @@ derselbe Code wie die Erweiterung und hält sich selbst aktuell.
 Wenn Safari fragt, Userscripts auf synology-forum.de erlauben. Das Forum ist
 dunkel, sobald das System im dunklen Modus ist. Userscripts hat kein Menü
 für das Skript, „An“ und „Aus“ gibt es dort also nicht; zum Abschalten das
-Skript über die Userscripts-Taste ausschalten. Die App selbst ist nur auf
-Englisch.
+Skript über die Userscripts-Taste ausschalten.
 
 ### Selbst bauen
 
