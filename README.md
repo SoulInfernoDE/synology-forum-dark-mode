@@ -97,9 +97,10 @@ and [DarkFritz](https://github.com/SoulInfernoDE/darkfritz):
 
 - **Safari on Mac, iPhone and iPad:** see [Safari](#safari) below.
 - **Other browsers with a userscript manager** (Tampermonkey,
-  Violentmonkey): open the [userscript](https://raw.githubusercontent.com/SoulInfernoDE/synology-forum-dark-mode/main/userscript/synology-forum-dark-mode.user.js) and confirm the
-  installation. The manager's menu has "Dark theme: Follow system / On /
+  Violentmonkey): click the button below and confirm the installation. The manager's menu has "Dark theme: Follow system / On /
   Off".
+
+<p align="center"><a href="https://raw.githubusercontent.com/SoulInfernoDE/synology-forum-dark-mode/main/userscript/synology-forum-dark-mode.user.js"><img src="docs/badges/install-userscript-en.svg" width="290" alt="Install userscript"></a></p>
 
 ### Safari
 
@@ -114,9 +115,12 @@ the same code as the extension and keeps itself up to date.
 
    ![Safari settings with Userscripts turned on](docs/screenshots/userscript-safari-en.png)
 
-3. Open the [userscript](https://raw.githubusercontent.com/SoulInfernoDE/synology-forum-dark-mode/main/userscript/synology-forum-dark-mode.user.js) in Safari, click the Userscripts button
-   next to the address bar (allow access to the site if Safari asks), then
-   "Click to install" and "Install".
+3. Open the userscript in Safari with this button:
+
+   <a href="https://raw.githubusercontent.com/SoulInfernoDE/synology-forum-dark-mode/main/userscript/synology-forum-dark-mode.user.js"><img src="docs/badges/install-userscript-en.svg" width="290" alt="Install userscript"></a>
+
+   Then click the Userscripts button next to the address bar (allow access
+   to the site if Safari asks), "Click to install" and "Install".
 
    ![Userscripts offers to install the script](docs/screenshots/userscript-detected.png)
    ![The install dialog of Userscripts](docs/screenshots/userscript-install.png)

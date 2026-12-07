@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="56" viewBox="0 0 290 56" role="img" aria-label="Userscript installieren">
+  <title>Userscript installieren</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="289" height="55" rx="12" fill="url(#bg)" stroke="#1e3a8a"/>
+  <rect x="2" y="2" width="286" height="24" rx="10" fill="#ffffff" opacity="0.08"/>
+  <!-- icon: a script page with a download arrow -->
+  <g transform="translate(14 10)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 2h14l8 8v24a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#ffffff" fill-opacity="0.14"/>
+    <path d="M20 2v8h8"/>
+    <path d="M11 15l-3 3 3 3M21 15l3 3-3 3"/>
+    <circle cx="27" cy="29" r="8" fill="#22c55e" stroke="#ffffff"/>
+    <path d="M27 25v8M24 30l3 3 3-3"/>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#ffffff">
+    <text x="56" y="25" font-size="17" font-weight="700">Userscript installieren</text>
+    <text x="56" y="43" font-size="12" opacity="0.9">Safari · Tampermonkey · Violentmonkey</text>
+  </g>
+</svg>
