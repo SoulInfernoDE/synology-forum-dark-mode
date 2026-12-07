@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="56" viewBox="0 0 250 56" role="img" aria-label="3. Script installieren">
+  <title>3. Script installieren</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="249" height="55" rx="12" fill="url(#bg)" stroke="#1e3a8a"/>
+  <rect x="2" y="2" width="246" height="24" rx="10" fill="#ffffff" opacity="0.08"/>
+  <circle cx="28" cy="28" r="15" fill="#ffffff"/>
+  <text x="28" y="34.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#1d4ed8">3</text>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#ffffff">
+    <text x="54" y="25" font-size="15.5" font-weight="700">Script installieren</text>
+    <text x="54" y="42" font-size="11.5" opacity="0.9">Dunkelmodus fürs Forum</text>
+  </g>
+  <g transform="translate(204 12)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 2h12l7 7v20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#ffffff" fill-opacity="0.14"/>
+    <path d="M18 2v7h7"/>
+    <path d="M10 14l-3 3 3 3M19 14l3 3-3 3"/>
+    <circle cx="27" cy="27" r="7" fill="#22c55e" stroke="#ffffff"/>
+    <path d="M27 23.5v7M24.5 28l2.5 2.5 2.5-2.5"/>
+  </g>
+</svg>
